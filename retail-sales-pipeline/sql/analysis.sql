@@ -28,3 +28,11 @@ SELECT city, customer_name, revenue
 FROM ranked
 WHERE position = 1
 ORDER BY revenue DESC;
+-- Top 3 products by revenue
+SELECT p.product_name,
+       SUM(s.amount) AS revenue
+FROM fact_sales s
+JOIN dim_product p ON p.product_id = s.product_id
+GROUP BY p.product_name
+ORDER BY revenue DESC
+LIMIT 3;
