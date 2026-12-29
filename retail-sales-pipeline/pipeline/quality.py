@@ -11,6 +11,7 @@ def check(tables: dict[str, pd.DataFrame]) -> None:
         "quantity is positive": (sales["quantity"] > 0).all(),
         "every customer exists": sales["customer_id"].isin(tables["dim_customer"]["customer_id"]).all(),
         "every product exists": sales["product_id"].isin(tables["dim_product"]["product_id"]).all(),
+        "no future dates": (sales["order_date"] <= pd.Timestamp.today().strftime("%Y-%m-%d")).all(),
     }
     for name, passed in checks.items():
         print(f"  {'PASS' if passed else 'FAIL'}  {name}")
